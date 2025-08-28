@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hello World Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #0f172a;
+            color: white;
+        }
+        .container {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 Hello World!</h1>
+        <p>Simple HTML server running on port 5002</p>
+        <p>If you see this, the server is working perfectly!</p>
+        <p id="time"></p>
+    </div>
+    <script>
+        document.getElementById('time').textContent = 'Current time: ' + new Date().toLocaleTimeString();
+    </script>
+</body>
+</html>
