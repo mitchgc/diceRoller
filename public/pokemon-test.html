@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang='en'> 
+<head>
+    <meta charset='UTF-8' />
+    <title>Pokemon GO Style Dice Roller Test</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' /> 
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #1a1a2e;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        #diceContainer {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        #ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            z-index: 10;
+        }
+        #result {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 24px;
+            text-align: center;
+        }
+        .instructions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="diceContainer"></div>
+    
+    <div id="ui">
+        <button onclick="setDice('1d6')" style="margin: 5px; padding: 10px;">D6</button>
+        <button onclick="setDice('1d20')" style="margin: 5px; padding: 10px;">D20</button>
+        <button onclick="setDice('2d6+1d4')" style="margin: 5px; padding: 10px;">Mixed</button>
+    </div>
+    
+    <div class="instructions">
+        <h2>Swipe to roll dice!</h2>
+        <p>Pokemon GO style physics testing</p>
+    </div>
+    
+    <div id="result"></div>
+
+    <script src="libs/three.min.js"></script>
+    <script src="libs/cannon.min.js"></script>
+    <script src="libs/teal.js"></script>
+    <script src="dice.js"></script>
+    <script>
+        let diceBox = null;
+        
+        function init() {
+            const container = document.getElementById('diceContainer');
+            const result = document.getElementById('result');
+            
+            // Create dice box
+            diceBox = new DICE.dice_box(container);
+            
+            // Set up swipe controls with Pokemon GO style
+            diceBox.bind_swipe(container, 
+                function(notation) {
+                    console.log('Rolling:', notation);
+                    result.innerHTML = 'Rolling...';
+                    return null; // Random results
+                },
+                function(notation) {
+                    console.log('Result:', notation);
+                    result.innerHTML = `Result: ${notation.resultString}`;
+                }
+            );
+            
+            // Set default dice
+            diceBox.setDice('1d6');
+        }
+        
+        function setDice(notation) {
+            if (diceBox) {
+                diceBox.setDice(notation);
+                document.getElementById('result').innerHTML = `Set dice: ${notation} - Swipe to roll!`;
+            }
+        }
+        
+        // Initialize when page loads
+        window.onload = init;
+    </script>
+</body>
+</html>
