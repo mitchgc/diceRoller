@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@3d-dice/dice-box": "^1.1.4",
+    "@babylonjs/core": "^5.57.1",
+    "@vitejs/plugin-react": "^5.0.2",
+    "ammo.js": "^0.0.10",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  }
+}
